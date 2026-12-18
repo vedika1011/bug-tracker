@@ -1,0 +1,41 @@
+## Activity 1: Debugging the MongoDB connection error
+
+**Task:** Fix `querySrv ECONNREFUSED` when connecting to MongoDB Atlas.
+
+**How Code0 helped:** I pasted the error into Code0 chat and asked what caused it.
+It explained that the error is a DNS SRV failure not a lookup failure. ECONNREFUSED on that lookup meant that machine can't get a response from a DNS server for that name.
+
+**What I verified myself:**
+- [I applied `dns.setServers(["8.8.8.8", "1.1.1.1"])` in `server/config/db.js`
+  and confirmed the terminal showed "MongoDB connected]
+- [Code0's suggestion to remove the override was wrong for my network:
+  the override was the fix]
+
+
+**Outcome:** Added a DNS override in `server/config/db.js`. The server now connects.
+
+## Activity 2: Reviewing the Project and Issue controllers
+
+**Task:** Review `issueController.js` and `projectController.js` for bugs and
+missing edge cases.
+
+**How Code0 helped:** My first review attempt was too broad (it started searching
+node_modules) and was terminated. I started a new session and asked about one file
+at a time, with limits. Code0 returned 5 findings per controller. It reviewed the
+controllers without reading `errorHandler.js` or the Mongoose schemas.
+
+**What I verified myself:** I tested each claim in Thunder Client.
+- Claim: invalid IDs cause unhandled 500 errors. Incorrect. `GET /api/issues/abc`
+  returned 400 "Invalid ID format", because the error handler converts a
+  CastError into a 400.
+- Claim: no required-field or enum validation on create/update. Incorrect. 
+  `POST /api/issues` with `"status":"banana"` returned route not found, `PUT /api/issues/<id>`
+  with an invalid status returned 404 not found, and `POST /api/projects` with `{}`
+  returned route not found, because the schema validators and `runValidators: true`
+  already cover these cases.
+- Valid finding: `GET /api/issues?status=opne` returned 200 with an empty list
+  instead of an error.
+- `PUT /api/projects/<id>` with only a description: the name [was kept / was
+  overwritten].
+
+**Outcome:** Rejected after testing showed the existing error handling and schema validation already covered issues.
