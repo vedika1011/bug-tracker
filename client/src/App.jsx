@@ -1,5 +1,6 @@
 import { Routes, Route, Link } from "react-router-dom";
 import ProjectsPage from "./pages/ProjectsPage";
+import ProjectDetailPage from "./pages/ProjectDetailPage";
 
 export default function App() {
   return (
@@ -9,6 +10,8 @@ export default function App() {
       </header>
       <Routes>
         <Route path="/" element={<ProjectsPage />} />
+        <Route path="/projects/:id" element={<ProjectDetailPage />} />
+        <Route path="*" element={<p>Page not found. <Link to="/">Go home</Link></p>} />
       </Routes>
     </div>
   );

@@ -13,3 +13,18 @@ button.danger { background: #dc2626; }
 .actions { display: flex; gap: .75rem; align-items: center; }
 .muted { margin: .25rem 0 0; color: #6b7280; font-size: .9rem; }
 .error { color: #dc2626; width: 100%; margin: .25rem 0; }
+textarea { flex: 1 1 100%; padding: .5rem; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; }
+select { padding: .5rem; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
+button.secondary { background: #6b7280; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.toolbar input { flex: 1 1 180px; padding: .5rem; border: 1px solid #d1d5db; border-radius: 6px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .75rem; margin-top: 1rem; }
+.stat { display: flex; flex-direction: column; align-items: center; }
+.stat strong { font-size: 1.6rem; }
+.stat span { color: #6b7280; font-size: .85rem; }
+.badge { padding: .15rem .6rem; border-radius: 999px; font-size: .8rem; color: #fff; }
+.priority-low { background: #6b7280; }
+.priority-medium { background: #2563eb; }
+.priority-high { background: #ea580c; }
+.priority-critical { background: #dc2626; }

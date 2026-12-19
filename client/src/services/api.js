@@ -13,3 +13,10 @@ export const getErrorMessage = (error) => {
 export const getProjects = () => api.get("/projects");
 export const createProject = (data) => api.post("/projects", data);
 export const deleteProject = (id) => api.delete(`/projects/${id}`);
+
+export const getProject = (id) => api.get(`/projects/${id}`);
+export const getIssues = (params) => api.get("/issues", { params });
+export const getIssueStats = (params) => api.get("/issues/stats", { params });
+export const createIssue = (data) => api.post("/issues", data);
+export const updateIssue = (id, data) => api.put(`/issues/${id}`, data);
+export const deleteIssue = (id) => api.delete(`/issues/${id}`);
