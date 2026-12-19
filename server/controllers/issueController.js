@@ -10,14 +10,32 @@ const getIssues = async (req, res) => {
   const { project, status, priority, search } = req.query;
   const filter = {};
 
+  // Allowed values come from the schema, so they are never repeated by hand
+  const validStatuses = Issue.schema.path("status").enumValues;
+  const validPriorities = Issue.schema.path("priority").enumValues;
+
   if (project) {
     if (!mongoose.isValidObjectId(project)) {
       return res.status(400).json({ message: "Invalid project ID" });
     }
     filter.project = project;
   }
-  if (status) filter.status = status;
-  if (priority) filter.priority = priority;
+  if (status) {
+    if (!validStatuses.includes(status)) {
+      return res
+        .status(400)
+        .json({ message: `Invalid status. Use one of: ${validStatuses.join(", ")}` });
+    }
+    filter.status = status;
+  }
+  if (priority) {
+    if (!validPriorities.includes(priority)) {
+      return res
+        .status(400)
+        .json({ message: `Invalid priority. Use one of: ${validPriorities.join(", ")}` });
+    }
+    filter.priority = priority;
+  }
   if (search) filter.title = { $regex: escapeRegex(search), $options: "i" };
 
   const issues = await Issue.find(filter)

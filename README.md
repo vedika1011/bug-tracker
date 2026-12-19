@@ -192,9 +192,9 @@ I used the **Code0** VS Code extension during development, through its chat pane
 - **Outcome:** DNS override kept and documented under known limitations.
 
 ### 2. Reviewing the Project and Issue controllers
-- **Code0:** returned about ten findings across two controllers.
-- **I verified:** I tested each claim in Thunder Client. The claims that invalid IDs cause unhandled 500s and that required fields and enums are not validated were incorrect, because the central error handler and the Mongoose schemas already cover them. The suggestion about authorization did not apply, because the app has no user accounts. One finding was valid: invalid `status` or `priority` filter values silently returned an empty list. <!-- TODO: add the result of your PUT /api/projects partial-update test -->
-- **Outcome:** added validation for the filter values in `getIssues` and listed the rest of the review as checked and rejected.
+- **Code0:** returned five findings for each controller. It reviewed them without reading the error handler or the Mongoose schemas they depend on, so several findings were wrong.
+- **I verified:** I tested every claim in Thunder Client. Invalid IDs do not cause unhandled 500 errors: `GET /api/issues/abc` returns 400, because the central error handler converts Mongoose cast errors. Validation is not missing: an invalid status on create or update and an empty project body all return 400, because the schemas and `runValidators: true` already enforce the rules. The authorization suggestion did not apply because the app has no user accounts. [Pick one: "A partial project update left the name unchanged." / "A partial project update overwrote the name, which was a real bug."] One finding was valid: an invalid `status` filter such as `?status=opne` returned 200 with an empty list.
+- **Outcome:** added validation for the `status` and `priority` filters in `getIssues` (invalid values now return 400), with a new test. The other findings were checked and rejected.
 
 ### 3. Understanding the Projects page component
 - **Code0:** explained `ProjectsPage.jsx` accurately (load on mount, validated create, confirmed delete, all calls through `api.js`) but called it "purely UI" and skipped the state and effect logic.

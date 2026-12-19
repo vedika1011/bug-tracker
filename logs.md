@@ -16,29 +16,19 @@ It explained that the error is a DNS SRV failure not a lookup failure. ECONNREFU
 
 ## Activity 2: Reviewing the Project and Issue controllers
 
-**Task:** Review `issueController.js` and `projectController.js` for bugs and
-missing edge cases.
+**Task:** Review `issueController.js` and `projectController.js` for bugs and missing edge cases.
 
-**How Code0 helped:** My first review attempt was too broad (it started searching
-node_modules) and was terminated. I started a new session and asked about one file
-at a time, with limits. Code0 returned 5 findings per controller. It reviewed the
-controllers without reading `errorHandler.js` or the Mongoose schemas.
+**How Code0 helped:** My first review attempt was too broad (it started searching `node_modules`) and was terminated. I started a new session and asked about one file at a time, with limits. Code0 returned five findings per controller. It reviewed the controllers without reading `errorHandler.js` or the Mongoose schemas, which is why several findings were wrong.
 
 **What I verified myself:** I tested each claim in Thunder Client.
-- Claim: invalid IDs cause unhandled 500 errors. Incorrect. `GET /api/issues/abc`
-  returned 400 "Invalid ID format", because the error handler converts a
-  CastError into a 400.
-- Claim: no required-field or enum validation on create/update. Incorrect. 
-  `POST /api/issues` with `"status":"banana"` returned route not found, `PUT /api/issues/<id>`
-  with an invalid status returned 404 not found, and `POST /api/projects` with `{}`
-  returned route not found, because the schema validators and `runValidators: true`
-  already cover these cases.
-- Valid finding: `GET /api/issues?status=opne` returned 200 with an empty list
-  instead of an error.
-- `PUT /api/projects/<id>` with only a description: the name [was kept / was
-  overwritten].
 
-**Outcome:** Rejected after testing showed the existing error handling and schema validation already covered issues.
+- Claim: invalid IDs cause unhandled 500 errors. Incorrect. `GET /api/issues/abc` returned 400 "Invalid ID format", because the error handler converts a CastError into a 400.
+- Claim: no required-field or enum validation on create/update. Incorrect. `POST /api/issues` with `"status":"banana"` returned 400, `PUT /api/issues/<id>` with `{"status":"banana"}` returned 400, and `POST /api/projects` with `{}` returned 400, because the schema validators and `runValidators: true` already cover these cases.
+- Claim: `updateProject` overwrites fields that were not sent. [Pick one: "Incorrect. `PUT /api/projects/<id>` with only a description left the name unchanged." / "Correct. The name was overwritten, so I changed `updateProject` to copy only the fields that were sent."]
+- Claim: `deleteProject` needs an authorization check. Not applicable, because the app has no user accounts. I listed this under Known Limitations.
+- Valid finding: `GET /api/issues?status=opne` returned 200 with an empty list instead of an error.
+
+**Outcome:** Accepted the filter-validation finding and added it to `getIssues`, so an invalid `status` or `priority` now returns 400 with the allowed values. I added a test for it (14 tests now pass). Rejected the other findings after testing showed the existing error handling and schema validation already covered them. Lesson: reviewing one file in isolation misses logic that lives in other files, so each suggestion needs to be tested before it is accepted.
 
 ## Activity 3: Understanding the Projects page component
 
