@@ -39,3 +39,27 @@ controllers without reading `errorHandler.js` or the Mongoose schemas.
   overwritten].
 
 **Outcome:** Rejected after testing showed the existing error handling and schema validation already covered issues.
+
+## Activity 3: Understanding the Projects page component
+
+**Task:** Understand `ProjectsPage.jsx` (load, create and delete projects)
+before building the similar Issues page.
+
+**How Code0 helped:** I asked Code0 to explain `ProjectsPage.jsx`. It correctly
+summarised the three flows (load on mount, create with validation, delete with
+confirmation) and that all API calls go through `services/api.js`. It described the
+component as "purely UI", which isn't accurate because the component also manages
+state and fetches data, and it didn't explain [useEffect / state / try-catch-finally].
+
+**What I verified myself:**
+- In DevTools Network I confirmed that creating a project sends a POST and then
+  a GET to refresh the list.
+- With the backend stopped, the page showed 'Could not reach the server. Is the backend running?' instead of crashing,
+  which is the `catch` block calling `getErrorMessage`.
+- I traced why `setLoading(false)` is in `finally`: which is what stops a failed request from breaking the page..
+- I also understood that [one thing you learned, e.g. there are separate error states
+  for the form and the page].
+
+**Outcome:** I could reuse the same structure (state, load effect, try/catch/finally,
+loading/error/empty states) for the Issues page, and wrote `ProjectDetailPage.jsx`
+and `IssueForm.jsx` following the same pattern.
