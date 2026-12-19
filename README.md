@@ -176,8 +176,8 @@ The tests use an in-memory MongoDB, so they never touch your real data. The firs
 
 | | |
 |---|---|
-| ![Projects](docs/screenshots/projects.png) | ![Project detail](docs/screenshots/1.png) |
-| ![Filtered list](docs/screenshots/filtered.png) | ![Tests passing](docs/screenshots/tests.png) |
+| ![Project detail](docs/screenshots/1.png) |
+| ![Tests passing](docs/screenshots/tests.png) |
 
 <!-- TODO (optional): link a short demo video here -->
 
