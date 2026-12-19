@@ -4,15 +4,32 @@ import ProjectDetailPage from "./pages/ProjectDetailPage";
 
 export default function App() {
   return (
-    <div className="container">
-      <header>
-        <Link to="/" className="logo">BugTrack</Link>
+    <>
+      <header className="topbar">
+        <div className="wrap">
+          <Link to="/" className="logo">
+            <span className="logo-dot" aria-hidden="true" />
+            BugTrack
+          </Link>
+        </div>
       </header>
-      <Routes>
-        <Route path="/" element={<ProjectsPage />} />
-        <Route path="/projects/:id" element={<ProjectDetailPage />} />
-        <Route path="*" element={<p>Page not found. <Link to="/">Go home</Link></p>} />
-      </Routes>
-    </div>
+      <div className="wrap page">
+        <Routes>
+          <Route path="/" element={<ProjectsPage />} />
+          <Route path="/projects/:id" element={<ProjectDetailPage />} />
+          <Route
+            path="*"
+            element={
+              <main>
+                <h1>Page not found</h1>
+                <p className="lede">
+                  That address doesn't exist. <Link to="/">Back to projects</Link>
+                </p>
+              </main>
+            }
+          />
+        </Routes>
+      </div>
+    </>
   );
 }

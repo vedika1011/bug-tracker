@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { formatDate } from "../utils";
 import {
   getProjects,
   createProject,
@@ -64,48 +65,57 @@ export default function ProjectsPage() {
   };
 
   return (
-    <main>
-      <h1>Projects</h1>
+  <main>
+    <h1>Projects</h1>
+    <p className="lede">Open a project to see its issues, or add a new one.</p>
 
-      <form onSubmit={handleSubmit} className="card form">
-        <input
-          name="name"
-          placeholder="Project name"
-          value={form.name}
-          onChange={handleChange}
-        />
-        <input
-          name="description"
-          placeholder="Short description (optional)"
-          value={form.description}
-          onChange={handleChange}
-        />
-        <button type="submit">Add project</button>
-        {formError && <p className="error">{formError}</p>}
-      </form>
+    <form onSubmit={handleSubmit} className="card form">
+      <input
+        name="name"
+        aria-label="Project name"
+        placeholder="Project name"
+        value={form.name}
+        onChange={handleChange}
+      />
+      <input
+        name="description"
+        aria-label="Project description"
+        placeholder="What is it for? (optional)"
+        value={form.description}
+        onChange={handleChange}
+      />
+      <button type="submit">Add project</button>
+      {formError && <p className="error" role="alert">{formError}</p>}
+    </form>
 
-      {loading && <p>Loading...</p>}
-      {error && <p className="error">{error}</p>}
-      {!loading && !error && projects.length === 0 && (
-        <p>No projects yet. Create your first one above.</p>
-      )}
+    {loading && <p className="muted">Loading projects...</p>}
+    {error && <p className="error" role="alert">{error}</p>}
+    {!loading && !error && projects.length === 0 && (
+      <div className="empty">
+        <p>No projects yet. Add your first one above to start tracking issues.</p>
+      </div>
+    )}
 
-      <ul className="list">
+    {projects.length > 0 && (
+      <ul className="rows sheet">
         {projects.map((p) => (
-          <li key={p._id} className="card row">
-            <div>
-              <strong>{p.name}</strong>
+          <li key={p._id} className="row-item">
+            <div className="row-main">
+              <Link to={`/projects/${p._id}`} className="row-title">
+                {p.name}
+              </Link>
               <p className="muted">{p.description || "No description"}</p>
             </div>
-            <div className="actions">
-              <Link to={`/projects/${p._id}`}>Open</Link>
-              <button className="danger" onClick={() => handleDelete(p._id)}>
+            <div className="row-side">
+              <span className="date">Created {formatDate(p.createdAt)}</span>
+              <button className="link-danger" onClick={() => handleDelete(p._id)}>
                 Delete
               </button>
             </div>
           </li>
         ))}
       </ul>
-    </main>
-  );
+    )}
+  </main>
+);
 }
