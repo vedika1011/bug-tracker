@@ -57,9 +57,23 @@ state and fetches data, and it didn't explain [useEffect / state / try-catch-fin
 - With the backend stopped, the page showed 'Could not reach the server. Is the backend running?' instead of crashing,
   which is the `catch` block calling `getErrorMessage`.
 - I traced why `setLoading(false)` is in `finally`: which is what stops a failed request from breaking the page..
-- I also understood that [one thing you learned, e.g. there are separate error states
-  for the form and the page].
 
 **Outcome:** I could reuse the same structure (state, load effect, try/catch/finally,
 loading/error/empty states) for the Issues page, and wrote `ProjectDetailPage.jsx`
 and `IssueForm.jsx` following the same pattern.
+
+## Activity 4: Reviewing the project detail page
+
+**Task:** Review `ProjectDetailPage.jsx` for bugs and missing UI states.
+
+**How Code0 helped:** I asked Code0 to review the file (no edits). It reported
+two bugs and one state issue: loading never cleared after the project loads,
+`filtersActive` misdetecting "All" selections, and an empty error paragraph.
+
+**What I verified myself:** I applied the suggestions, then tested them and
+found the claims were wrong:
+- `loading` is already cleared in the `finally` block of `loadIssues`. Adding
+  `setLoading(false)` after the project loads made "No issues yet" flash before the issues arrived on a throttled connection.
+
+
+**Outcome:** Reverted the changes. The review found no real bugs in this file.
