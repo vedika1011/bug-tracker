@@ -77,3 +77,28 @@ found the claims were wrong:
 
 
 **Outcome:** Reverted the changes. The review found no real bugs in this file.
+
+## Activity 5: Diagnosing 13 failing Jest tests
+
+**Task:** All API tests failed with `Missing required sub-document 'driver' in the
+client metadata document` when running Jest against mongodb-memory-server.
+
+**How Code0 helped:** [I asked Code0 to explain the error after I had already found
+and applied the workaround, so I used it as a cross-check.] It correctly said the
+failure happens at connection time (in `beforeAll`), identified the known driver
+bug NODE-7832, and gave the right workaround:
+`runtimeAdapters: { os: require("os") }` in `mongoose.connect`.
+
+**What I verified myself:**
+- Ran the tests before and after the workaround: 13 failed, then 13 passed.
+- [Ran `npm ls mongodb` and saw driver version X, which is in the affected range.]
+- Code0 blamed "Mongoose 7.6+". The bug report says the affected component is the
+  MongoDB Node driver (7.6+), and I use Mongoose 9, so that detail was wrong.
+- Code0 said my file already contained the fix while the trace didn't. The trace
+  was from before I applied the fix; Code0 read the file afterwards.
+- It put the ~5 s per test down to connection retries. The output shows it was
+  Jest's default 5000 ms hook timeout in `afterEach`.
+
+**Outcome:** Added the workaround, with a comment, in `tests/api.test.js`. All 13
+tests pass in about 5 s. Noted in the README that the option is test-only and can
+be removed once the driver fixes NODE-7832.
