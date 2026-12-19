@@ -179,7 +179,7 @@ The tests use an in-memory MongoDB, so they never touch your real data. The firs
 | ![Project detail](docs/screenshots/1.png) |
 | ![Tests passing](docs/screenshots/tests.png) |
 
-<!-- TODO (optional): link a short demo video here -->
+Demo Video Link: https://youtu.be/OgmfkkHl5gI
 
 ## AI development experience (Code0)
 
